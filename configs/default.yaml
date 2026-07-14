@@ -1,0 +1,73 @@
+# AEGIS-UAV default configuration
+
+telemetry:
+  rate_hz: 10               # samples per second
+  udp_host: "127.0.0.1"
+  udp_port: 14550           # standard MAVLink GCS port
+  n_train_flights: 3        # independent normal flights (different seeds) concatenated for training
+
+features:
+  window_size: 30           # timesteps per sliding window (W)
+  stride: 1
+  columns:                  # raw channels fed to the model (lat/lon excluded: absolute
+    - alt                   # position doesn't generalize — spoofing is caught via the
+    - satellites_visible    # derived dynamics-consistency features below)
+    - hdop
+    - vx
+    - vy
+    - vz
+    - groundspeed
+    - roll
+    - pitch
+    - yaw
+    - battery_voltage
+    - battery_current
+    - msg_rate
+    - heartbeat_interval
+    - rssi
+  derived:                  # computed in features.py from raw telemetry
+    - gps_speed             # speed derived from consecutive lat/lon fixes (m/s)
+    - speed_mismatch        # |gps_speed - reported groundspeed| — spoof walk-off signal
+    - ts_delta_ratio        # timestamp delta / expected dt (1 normal, 0 frozen/replay)
+    - seq_delta             # seq increment (1 normal, <=0 duplicated/injected packets)
+  channels:                 # feature -> channel groups for per-channel attribution
+    gps: [satellites_visible, hdop, gps_speed, speed_mismatch]
+    motion: [alt, vx, vy, vz, groundspeed, roll, pitch, yaw]
+    power: [battery_voltage, battery_current]
+    link: [msg_rate, heartbeat_interval, rssi]
+    protocol: [seq_delta, ts_delta_ratio]
+
+model:
+  latent_dim: 16
+  hidden_dim: 64
+  epochs: 50
+  batch_size: 64
+  learning_rate: 0.001
+
+threshold:
+  percentile: 99.0          # of reconstruction error on held-out normal data -> SUSPICIOUS
+  confirm_ratio: 2.0        # CONFIRMED at threshold * ratio ...
+  confirm_consecutive: 10   # ... or sustained above threshold for this many windows (1 s @ 10 Hz)
+
+stream:                     # Phase 3 real-time pipeline
+  loop: true                # publisher loops the flight indefinitely
+  trail_len: 300            # points of true-vs-reported path kept in detector state
+  print_every: 20           # detector console heartbeat cadence (samples) while nominal
+  spoof_drift_up_m: 1.1     # GPS walk-off metres/sample while active (~11 m/s speed mismatch)
+  spoof_drift_down_m: 0.3   # metres/sample the offset ramps back on clear (stays below alarm)
+  spoof_max_offset_m: 400   # cap on total walk-off distance
+  flood_rate_multiplier: 5.0
+  replay_buffer_s: 3.0      # seconds of telemetry captured for replay looping
+
+paths:
+  data_dir: "data/synthetic"
+  normal_train: "data/synthetic/normal_train.csv"
+  normal_val: "data/synthetic/normal_val.csv"
+  attack_eval: "data/synthetic/attack_eval.csv"
+  model: "artifacts/model.pt"
+  scaler: "artifacts/scaler.pkl"
+  threshold_file: "artifacts/threshold.json"
+  detector_state: "artifacts/detector_state.json"       # latest state polled by dashboard
+  publisher_control: "artifacts/publisher_control.json" # live attack toggle (dashboard/CLI writes it)
+
+seed: 42
