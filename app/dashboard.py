@@ -1,4 +1,4 @@
-"""AEGIS-UAV live operations console (Streamlit).
+"""ARUNA live operations console (Streamlit).
 
 Polls the detector's state file (written at 10 Hz) and renders the live picture:
 status banner, true-vs-reported flight path, anomaly-score timeline, per-channel
@@ -60,7 +60,7 @@ RESPONSE = {
 # Page setup + theme
 # ---------------------------------------------------------------------------
 
-st.set_page_config(page_title="AEGIS-UAV Console", layout="wide", page_icon="🛰")
+st.set_page_config(page_title="ARUNA Console", layout="wide", page_icon="🛰")
 
 st.markdown(
     """
@@ -69,17 +69,17 @@ st.markdown(
       html, body, [class*="css"] { font-family: 'JetBrains Mono','Consolas',monospace; }
       .block-container { padding-top: 1.2rem; padding-bottom: 1rem; max-width: 1500px; }
       h1,h2,h3,h4 { color:#e6edf3; letter-spacing:.02em; }
-      .aegis-banner { border-radius:10px; padding:18px 26px; margin:6px 0 14px;
+      .aruna-banner { border-radius:10px; padding:18px 26px; margin:6px 0 14px;
                       font-weight:700; border:1px solid rgba(255,255,255,.08); }
-      .aegis-panel { background:#121822; border:1px solid #1e2733; border-radius:10px;
+      .aruna-panel { background:#121822; border:1px solid #1e2733; border-radius:10px;
                      padding:14px 16px; height:100%; }
-      .aegis-metric { background:#121822; border:1px solid #1e2733; border-radius:8px;
+      .aruna-metric { background:#121822; border:1px solid #1e2733; border-radius:8px;
                       padding:10px 14px; text-align:center; }
-      .aegis-metric .v { font-size:1.55rem; font-weight:700; color:#e6edf3; }
-      .aegis-metric .k { font-size:.72rem; color:#7d8896; text-transform:uppercase; letter-spacing:.08em; }
-      .aegis-resp { background:#1a0f10; border:1px solid #ff3b3b55; border-left:4px solid #ff3b3b;
+      .aruna-metric .v { font-size:1.55rem; font-weight:700; color:#e6edf3; }
+      .aruna-metric .k { font-size:.72rem; color:#7d8896; text-transform:uppercase; letter-spacing:.08em; }
+      .aruna-resp { background:#1a0f10; border:1px solid #ff3b3b55; border-left:4px solid #ff3b3b;
                     border-radius:8px; padding:12px 16px; color:#ffb4b4; }
-      .aegis-note { color:#5a6672; font-size:.76rem; }
+      .aruna-note { color:#5a6672; font-size:.76rem; }
       .stButton>button { width:100%; font-family:inherit; font-weight:600; border-radius:8px;
                          border:1px solid #2a3644; background:#161d28; color:#c9d1d9; }
       .stButton>button:hover { border-color:#3aa0ff; color:#fff; }
@@ -100,7 +100,7 @@ def read_state() -> tuple[dict | None, bool]:
 
 
 def write_attack(name: str | None) -> None:
-    from aegis_uav.sim.control import write_control
+    from aruna.sim.control import write_control
 
     write_control(CONTROL_PATH, name)
 
@@ -118,11 +118,12 @@ def load_footprint() -> dict | None:
 # Header + attack controls (top level → clicks write the control file)
 # ---------------------------------------------------------------------------
 
-st.markdown("## 🛰 AEGIS-UAV — Telemetry Intrusion Detection Console")
+st.markdown("## 🛰 ARUNA — Telemetry Intrusion Detection Console")
 st.markdown(
-    "<span class='aegis-note'>Unsupervised LSTM-autoencoder IDS on a live MAVLink-style "
-    "telemetry link. Airframe & link are simulated; the detector, attacks, and pipeline are "
-    "real and would run unchanged on hardware.</span>",
+    "<span class='aruna-note'><b>A</b>erial <b>R</b>eal-time <b>U</b>nsupervised "
+    "<b>N</b>eural <b>A</b>nomaly-detector &nbsp;·&nbsp; unsupervised LSTM-autoencoder IDS on a "
+    "live MAVLink-style telemetry link. Airframe & link are simulated; the detector, attacks, "
+    "and pipeline are real and would run unchanged on hardware.</span>",
     unsafe_allow_html=True,
 )
 
@@ -168,7 +169,7 @@ def live_view() -> None:
 
     # --- Status banner ---
     st.markdown(
-        f"<div class='aegis-banner' style='background:{ts['color']}1a;border-color:{ts['color']}55;"
+        f"<div class='aruna-banner' style='background:{ts['color']}1a;border-color:{ts['color']}55;"
         f"color:{ts['color']}'>"
         f"<span style='font-size:1.5rem'>{ts['label']}</span> &nbsp; "
         f"<span style='color:#c9d1d9;font-weight:400'>{ts['sub']}{attack_note}</span></div>",
@@ -185,7 +186,7 @@ def live_view() -> None:
         ("inference", f"{state['inference_ms']:.1f} ms"),
     ]
     for col, (k, v) in zip(m, metrics, strict=True):
-        col.markdown(f"<div class='aegis-metric'><div class='v'>{v}</div><div class='k'>{k}</div></div>",
+        col.markdown(f"<div class='aruna-metric'><div class='v'>{v}</div><div class='k'>{k}</div></div>",
                      unsafe_allow_html=True)
 
     # --- Accumulate telemetry history for sparklines ---
@@ -217,9 +218,9 @@ def live_view() -> None:
     if tier == "CONFIRMED":
         chan = state["top_channel"]
         st.markdown(
-            f"<div class='aegis-resp'><b>⚙ AUTOMATED RESPONSE — SIMULATED ADVISORY</b><br>"
+            f"<div class='aruna-resp'><b>⚙ AUTOMATED RESPONSE — SIMULATED ADVISORY</b><br>"
             f"{RESPONSE.get(chan, 'Anomaly confirmed — operator review advised.')}<br>"
-            f"<span class='aegis-note'>Advisory logic only — not commanding a real airframe.</span>"
+            f"<span class='aruna-note'>Advisory logic only — not commanding a real airframe.</span>"
             f"</div>",
             unsafe_allow_html=True,
         )
@@ -314,7 +315,7 @@ st.markdown("---")
 st.markdown("#### ⚡ Edge Footprint")
 fp = load_footprint()
 if fp is None:
-    st.caption("Run `python -m aegis_uav.quantize` to generate the edge-footprint report.")
+    st.caption("Run `python -m aruna.quantize` to generate the edge-footprint report.")
 else:
     e = st.columns(5)
     cells = [
@@ -325,10 +326,10 @@ else:
         ("real-time headroom", f"{fp['realtime_headroom_x']}×"),
     ]
     for col, (k, v) in zip(e, cells, strict=True):
-        col.markdown(f"<div class='aegis-metric'><div class='v'>{v}</div><div class='k'>{k}</div></div>",
+        col.markdown(f"<div class='aruna-metric'><div class='v'>{v}</div><div class='k'>{k}</div></div>",
                      unsafe_allow_html=True)
     st.markdown(
-        f"<span class='aegis-note'>int8 model is {fp['int8_size_kb']} KB and runs in "
+        f"<span class='aruna-note'>int8 model is {fp['int8_size_kb']} KB and runs in "
         f"{fp['onnx_latency_ms']['mean']} ms/window vs a {fp['telemetry_budget_ms']:.0f} ms telemetry "
         f"budget — {fp['realtime_headroom_x']}× headroom. This is the footprint we'd carry to an "
         f"MCU/FPGA. <b>Hardware deployment is future work — nothing here runs on silicon.</b></span>",

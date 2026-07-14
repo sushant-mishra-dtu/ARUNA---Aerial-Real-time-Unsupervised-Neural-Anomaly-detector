@@ -11,7 +11,7 @@ carry to an MCU/FPGA, done honestly:
 Writes ``artifacts/edge_footprint.json`` (read by the dashboard's Edge Footprint
 panel) and ``artifacts/model.onnx``.
 
-Run: ``python -m aegis_uav.quantize``
+Run: ``python -m aruna.quantize``
 """
 
 from __future__ import annotations
@@ -24,8 +24,8 @@ import numpy as np
 import torch
 from loguru import logger
 
-from aegis_uav.data.features import REPO_ROOT, load_config
-from aegis_uav.models.lstm_ae import load_model
+from aruna.data.features import REPO_ROOT, load_config
+from aruna.models.lstm_ae import load_model
 
 try:  # torch>=2 keeps the modern path under torch.ao.quantization
     from torch.ao.quantization import quantize_dynamic
@@ -128,7 +128,7 @@ def main() -> None:
         json.dump(report, f, indent=2)
     logger.info(f"edge footprint saved → {report_path}")
 
-    print("\n=== AEGIS-UAV edge footprint (measured on laptop CPU) ===")
+    print("\n=== ARUNA edge footprint (measured on laptop CPU) ===")
     print(f"  params            : {n_params:,}")
     print(f"  float32 size      : {report['float32_size_kb']} KB")
     print(f"  int8 size         : {report['int8_size_kb']} KB "

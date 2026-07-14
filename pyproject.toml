@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "aegis-uav"
+name = "aruna"
 version = "0.1.0"
-description = "AI intrusion detection for UAV telemetry (MAVLink anomaly detector)"
+description = "ARUNA — Aerial Real-time Unsupervised Neural Anomaly-detector for UAV MAVLink telemetry"
 requires-python = ">=3.11"
 
 [tool.setuptools.packages.find]

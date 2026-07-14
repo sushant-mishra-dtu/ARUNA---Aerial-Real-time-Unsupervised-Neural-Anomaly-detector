@@ -11,7 +11,7 @@ attack flag in each packet is used **only** to measure latency, never to decide
 whether to alarm — that is why this same code would run unchanged on a real
 MAVLink feed with no ground truth at all.
 
-Run: ``python -m aegis_uav.detect``
+Run: ``python -m aruna.detect``
 """
 
 from __future__ import annotations
@@ -30,11 +30,11 @@ import pandas as pd
 import torch
 from loguru import logger
 
-from aegis_uav.attribution import attribute_channels, top_channel
-from aegis_uav.data.features import REPO_ROOT, add_derived_features, load_config
-from aegis_uav.data.scaler import load_scaler, transform_windows
-from aegis_uav.models.lstm_ae import load_model
-from aegis_uav.severity import NOMINAL, SeverityTracker
+from aruna.attribution import attribute_channels, top_channel
+from aruna.data.features import REPO_ROOT, add_derived_features, load_config
+from aruna.data.scaler import load_scaler, transform_windows
+from aruna.models.lstm_ae import load_model
+from aruna.severity import NOMINAL, SeverityTracker
 
 # Packet keys that are metadata (eval-only), not telemetry the model sees.
 _META_KEYS = {"attack_active", "attack_type", "true_lat", "true_lon", "send_time"}
@@ -200,7 +200,7 @@ def _write_state_atomic(path: Path, state: dict) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="AEGIS-UAV streaming detector")
+    parser = argparse.ArgumentParser(description="ARUNA streaming detector")
     parser.add_argument("--host", default=None, help="UDP bind host (default from config)")
     parser.add_argument("--port", type=int, default=None, help="UDP bind port")
     args = parser.parse_args()

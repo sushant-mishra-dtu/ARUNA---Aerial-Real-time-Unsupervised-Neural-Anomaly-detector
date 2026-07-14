@@ -3,17 +3,17 @@
 Generates a normal flight once, then streams it row-by-row over UDP at the
 configured rate, looping indefinitely.  Each tick it polls the control file to
 decide which attack (if any) is active and applies it live via
-:class:`~aegis_uav.sim.live_attacks.StreamAttacker`.
+:class:`~aruna.sim.live_attacks.StreamAttacker`.
 
 Monotonic ``seq`` and ``timestamp`` are assigned here (not taken from the
 looped flight) so they never reset at the loop boundary — the detector's
 sequence/timestamp consistency features stay clean until an attack breaks them.
 
 Run:
-    python -m aegis_uav.sim.publisher                 # stream, no attack
-    python -m aegis_uav.sim.publisher --attack gps_spoof
+    python -m aruna.sim.publisher                 # stream, no attack
+    python -m aruna.sim.publisher --attack gps_spoof
 Then toggle live from another terminal:
-    python -m aegis_uav.sim.control gps_spoof | flood | replay | clear
+    python -m aruna.sim.control gps_spoof | flood | replay | clear
 """
 
 from __future__ import annotations
@@ -26,10 +26,10 @@ from itertools import cycle
 
 from loguru import logger
 
-from aegis_uav.data.features import REPO_ROOT, load_config
-from aegis_uav.sim.control import normalize_attack, read_control, write_control
-from aegis_uav.sim.live_attacks import StreamAttacker
-from aegis_uav.sim.telemetry_generator import generate_telemetry
+from aruna.data.features import REPO_ROOT, load_config
+from aruna.sim.control import normalize_attack, read_control, write_control
+from aruna.sim.live_attacks import StreamAttacker
+from aruna.sim.telemetry_generator import generate_telemetry
 
 
 def build_flight(cfg: dict) -> list[dict]:
@@ -39,7 +39,7 @@ def build_flight(cfg: dict) -> list[dict]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="AEGIS-UAV telemetry publisher")
+    parser = argparse.ArgumentParser(description="ARUNA telemetry publisher")
     parser.add_argument(
         "--attack", default=None,
         help="attack active at startup (gps_spoof|flood|replay|clear)",

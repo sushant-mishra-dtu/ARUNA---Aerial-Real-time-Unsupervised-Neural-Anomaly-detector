@@ -14,15 +14,15 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from aegis_uav.data.features import (
+from aruna.data.features import (
     REPO_ROOT,
     add_derived_features,
     load_config,
     make_windows,
 )
-from aegis_uav.detect import window_from_samples
-from aegis_uav.severity import NOMINAL
-from aegis_uav.sim.control import (
+from aruna.detect import window_from_samples
+from aruna.severity import NOMINAL
+from aruna.sim.control import (
     GPS_SPOOF,
     PACKET_FLOOD,
     REPLAY,
@@ -30,8 +30,8 @@ from aegis_uav.sim.control import (
     read_control,
     write_control,
 )
-from aegis_uav.sim.live_attacks import StreamAttacker
-from aegis_uav.sim.telemetry_generator import generate_telemetry
+from aruna.sim.live_attacks import StreamAttacker
+from aruna.sim.telemetry_generator import generate_telemetry
 
 CFG = load_config()
 FEATURE_COLS = list(CFG["features"]["columns"]) + list(CFG["features"]["derived"])
@@ -169,7 +169,7 @@ class TestControl:
 @pytest.mark.skipif(not ARTIFACTS_READY, reason="trained artifacts not present")
 class TestEndToEndDetection:
     def _run(self, packets):
-        from aegis_uav.detect import StreamingDetector
+        from aruna.detect import StreamingDetector
 
         detector = StreamingDetector(CFG)
         states = []

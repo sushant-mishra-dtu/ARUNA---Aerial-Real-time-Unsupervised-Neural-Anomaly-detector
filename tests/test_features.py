@@ -7,12 +7,12 @@ import pandas as pd
 import pytest
 import torch
 
-from aegis_uav.data.features import add_derived_features, make_windows
-from aegis_uav.data.scaler import fit_scaler, transform_windows
-from aegis_uav.models.lstm_ae import LSTMAutoencoder, load_model, save_model
-from aegis_uav.severity import CONFIRMED, NOMINAL, SUSPICIOUS, SeverityTracker, classify_batch
-from aegis_uav.sim.attacks import inject_gps_spoofing, inject_packet_flood, inject_replay
-from aegis_uav.sim.telemetry_generator import generate_telemetry
+from aruna.data.features import add_derived_features, make_windows
+from aruna.data.scaler import fit_scaler, transform_windows
+from aruna.models.lstm_ae import LSTMAutoencoder, load_model, save_model
+from aruna.severity import CONFIRMED, NOMINAL, SUSPICIOUS, SeverityTracker, classify_batch
+from aruna.sim.attacks import inject_gps_spoofing, inject_packet_flood, inject_replay
+from aruna.sim.telemetry_generator import generate_telemetry
 
 FEATURE_COLS = ["alt", "groundspeed", "gps_speed", "speed_mismatch", "ts_delta_ratio", "seq_delta"]
 

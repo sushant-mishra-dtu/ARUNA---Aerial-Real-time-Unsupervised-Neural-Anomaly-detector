@@ -10,9 +10,9 @@ Open the dashboard alongside it (``scripts/run_dashboard.ps1``) to watch, or jus
 watch the detector console.
 
 Run:
-    python -m aegis_uav.demo                 # one pass through the scenario
-    python -m aegis_uav.demo --loop          # repeat until Ctrl+C
-    python -m aegis_uav.demo --dwell 0.5     # speed up dwell times (testing)
+    python -m aruna.demo                 # one pass through the scenario
+    python -m aruna.demo --loop          # repeat until Ctrl+C
+    python -m aruna.demo --dwell 0.5     # speed up dwell times (testing)
 """
 
 from __future__ import annotations
@@ -25,8 +25,8 @@ from pathlib import Path
 
 from loguru import logger
 
-from aegis_uav.data.features import REPO_ROOT, load_config
-from aegis_uav.sim.control import write_control
+from aruna.data.features import REPO_ROOT, load_config
+from aruna.sim.control import write_control
 
 # (attack id | None, dwell seconds, narration cue for the presenter)
 SCHEDULE: list[tuple[str | None, float, str]] = [
@@ -62,7 +62,7 @@ def run_scenario(control: Path, *, dwell: float) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="AEGIS-UAV deterministic demo")
+    parser = argparse.ArgumentParser(description="ARUNA deterministic demo")
     parser.add_argument("--loop", action="store_true", help="repeat the scenario until Ctrl+C")
     parser.add_argument("--dwell", type=float, default=1.0, help="dwell-time multiplier")
     parser.add_argument("--no-spawn", action="store_true",
@@ -79,10 +79,10 @@ def main() -> None:
             logger.info("starting detector…")
             det_log = REPO_ROOT / "artifacts" / "demo_detector.log"
             pub_log = REPO_ROOT / "artifacts" / "demo_publisher.log"
-            detector = _spawn("aegis_uav.detect", det_log)
+            detector = _spawn("aruna.detect", det_log)
             time.sleep(2.0)  # let the detector bind the UDP port before the publisher streams
             logger.info("starting publisher…")
-            publisher = _spawn("aegis_uav.sim.publisher", pub_log)
+            publisher = _spawn("aruna.sim.publisher", pub_log)
             time.sleep(3.5)  # warm up past the window_size+1 sample warmup
             logger.info("pipeline up — open dashboard: scripts/run_dashboard.ps1")
 

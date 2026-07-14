@@ -4,13 +4,13 @@ from pathlib import Path
 
 import yaml
 
-import aegis_uav
+import aruna
 
 CONFIG_PATH = Path(__file__).resolve().parents[1] / "configs" / "default.yaml"
 
 
 def test_package_imports():
-    assert aegis_uav.__version__
+    assert aruna.__version__
 
 
 def test_config_loads():

@@ -1,4 +1,8 @@
-# AEGIS-UAV — AI Intrusion Detection for UAV Telemetry
+# 🛰 ARUNA
+
+### Aerial Real-time Unsupervised Neural Anomaly-detector
+
+*Aruṇa — the dawn; light that reveals the hidden.*
 
 An on-board anomaly detector that watches a UAV's MAVLink telemetry link in real time and
 flags GPS spoofing, packet injection, and replay attacks — trained only on normal flight,
@@ -10,7 +14,7 @@ so it catches attacks it has never seen, and it tells you *which channel* was at
 
 ## Setup
 
-> **Note (Windows):** the venv lives at `%USERPROFILE%\venvs\aegis-uav`, *not* inside the
+> **Note (Windows):** the venv lives at `%USERPROFILE%\venvs\aruna`, *not* inside the
 > repo. This project sits in a deeply nested folder and torch's install exceeds the Windows
 > 260-character path limit (`LongPathsEnabled` is off on this machine). A short venv path
 > avoids the problem without touching system settings. Alternative permanent fix (admin):
@@ -18,8 +22,8 @@ so it catches attacks it has never seen, and it tells you *which channel* was at
 > -Name LongPathsEnabled -Value 1`, then a repo-local `.venv` works too.
 
 ```
-py -3.12 -m venv "%USERPROFILE%\venvs\aegis-uav"
-"%USERPROFILE%\venvs\aegis-uav\Scripts\activate"
+py -3.12 -m venv "%USERPROFILE%\venvs\aruna"
+"%USERPROFILE%\venvs\aruna\Scripts\activate"
 pip install -r requirements.txt
 pip install -e .
 ```
@@ -36,10 +40,10 @@ ruff check .
 Build data and train the model (once):
 
 ```
-python -m aegis_uav.sim.telemetry_generator --plot   # generate datasets + diagnostics
-python -m aegis_uav.train                             # train LSTM-AE on normal flight
-python -m aegis_uav.evaluate                          # metrics vs labeled attacks
-python -m aegis_uav.quantize                          # edge-footprint (int8 + ONNX benchmark)
+python -m aruna.sim.telemetry_generator --plot   # generate datasets + diagnostics
+python -m aruna.train                             # train LSTM-AE on normal flight
+python -m aruna.evaluate                          # metrics vs labeled attacks
+python -m aruna.quantize                          # edge-footprint (int8 + ONNX benchmark)
 ```
 
 Live demo — three terminals (PowerShell scripts shown; `.sh` equivalents exist):
@@ -53,14 +57,14 @@ scripts\run_dashboard.ps1    # 3. Streamlit ops console  ->  http://localhost:85
 Toggle attacks live from the dashboard buttons, or from a terminal:
 
 ```
-python -m aegis_uav.sim.control gps_spoof   # or: flood | replay | clear
+python -m aruna.sim.control gps_spoof   # or: flood | replay | clear
 ```
 
 **Deterministic demo mode** (hands-free fallback — launches the dashboard and drives the
 whole scenario on a fixed seed; projector/Wi-Fi-independent):
 
 ```
-scripts\run_demo.ps1          # or: python -m aegis_uav.demo
+scripts\run_demo.ps1          # or: python -m aruna.demo
 ```
 
 See [docs/demo_script.md](docs/demo_script.md) for the presenter flow, [docs/threat_model.md](docs/threat_model.md)

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import torch
 
-from aegis_uav.models.lstm_ae import LSTMAutoencoder
-from aegis_uav.quantize import _bench, _state_dict_bytes
+from aruna.models.lstm_ae import LSTMAutoencoder
+from aruna.quantize import _bench, _state_dict_bytes
 
 try:
     from torch.ao.quantization import quantize_dynamic

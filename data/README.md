@@ -6,4 +6,4 @@
 - `normal_val.csv` — held-out normal flight, for threshold selection
 - `attack_eval.csv` — normal + injected attacks with per-timestep labels, for evaluation only
 
-Regenerate with: `python -m aegis_uav.sim.telemetry_generator`
+Regenerate with: `python -m aruna.sim.telemetry_generator`

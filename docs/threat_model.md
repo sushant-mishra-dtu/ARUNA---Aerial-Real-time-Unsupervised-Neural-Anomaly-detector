@@ -1,4 +1,4 @@
-# AEGIS-UAV — Threat Model
+# ARUNA — Threat Model
 
 Scope: the **navigation and telemetry link** of a small UAV running MAVLink. This document
 states what we defend, who the attacker is, and what we deliberately do *not* claim.
@@ -56,6 +56,11 @@ has compromised the flight-control firmware or the host running the detector.
   need re-training or a broader normal set.
 - **Threshold tuning.** The detection threshold is set from a held-out normal distribution (99th
   percentile) and is a tunable operating point, not a universal constant.
+- **A detectability floor exists.** A GPS walk-off slower than the GPS noise floor (in our data,
+  a drift well under ~1 m/s of position-vs-velocity mismatch) is invisible to *every* method we
+  tested, including ours — the drift hides inside normal sensor noise. Above that floor, a stealth
+  walk-off (no quality degradation) is caught by our detector (~45% of windows, ~1.8 s to first
+  alarm) but missed entirely by a naive per-channel bounds check (0%). See `python -m aruna.bakeoff`.
 - **Simulated airframe and link.** The dynamics are synthetic. What is real: the attacks, the model,
   the metrics, and the streaming pipeline.
 - **No hardware deployment.** The int8/ONNX footprint is measured on a laptop CPU; FPGA/MCU deployment

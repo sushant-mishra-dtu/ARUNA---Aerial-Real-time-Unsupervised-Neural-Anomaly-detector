@@ -1,4 +1,4 @@
-# AEGIS-UAV — Demo Script
+# ARUNA — Demo Script
 
 Target: **3–4 minutes**. One attack shown in full (GPS spoof), a second shown fast
 (packet flood). Everything below is real except the simulated airframe.
@@ -12,7 +12,7 @@ Target: **3–4 minutes**. One attack shown in full (GPS spoof), a second shown 
 
 ## Before you start (setup, ~2 min before presenting)
 
-1. Train artifacts exist? If not: `python -m aegis_uav.train && python -m aegis_uav.quantize`
+1. Train artifacts exist? If not: `python -m aruna.train && python -m aruna.quantize`
 2. **Two ways to run the demo:**
    - **Live (interactive):** three terminals — `scripts\run_detector.ps1`, `scripts\run_sim.ps1`,
      `scripts\run_dashboard.ps1` — then click the attack buttons yourself.

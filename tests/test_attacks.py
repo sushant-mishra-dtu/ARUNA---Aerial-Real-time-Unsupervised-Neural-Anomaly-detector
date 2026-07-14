@@ -12,13 +12,13 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from aegis_uav.sim.attacks import (
+from aruna.sim.attacks import (
     inject_all_attacks,
     inject_gps_spoofing,
     inject_packet_flood,
     inject_replay,
 )
-from aegis_uav.sim.telemetry_generator import generate_telemetry
+from aruna.sim.telemetry_generator import generate_telemetry
 
 # ---------------------------------------------------------------------------
 # Fixtures

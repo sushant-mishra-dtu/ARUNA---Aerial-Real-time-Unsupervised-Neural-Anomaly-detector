@@ -263,7 +263,7 @@ def generate_datasets(cfg: dict | None = None) -> dict[str, Path]:
     """Generate train / val / attack-eval CSVs and return their paths.
 
     The function reads parameters from *cfg* (or ``configs/default.yaml``).
-    Attack injection is delegated to :mod:`aegis_uav.sim.attacks`.
+    Attack injection is delegated to :mod:`aruna.sim.attacks`.
 
     Training data is *n_train_flights* independent normal flights (different
     seeds) concatenated with a ``flight_id`` column; validation and the attack
@@ -293,7 +293,7 @@ def generate_datasets(cfg: dict | None = None) -> dict[str, Path]:
     df_attack_base.insert(0, "flight_id", 0)
 
     # --- Attack eval --------------------------------------------------------
-    from aegis_uav.sim.attacks import inject_all_attacks  # noqa: E402 – deferred import
+    from aruna.sim.attacks import inject_all_attacks  # noqa: E402 – deferred import
 
     df_attack = inject_all_attacks(df_attack_base, seed=seed)
 
@@ -342,7 +342,7 @@ def plot_datasets(cfg: dict | None = None) -> Path:
 
     fig, axes = plt.subplots(3, 2, figsize=(16, 14))
     fig.suptitle(
-        "AEGIS-UAV Phase 1 — Synthetic Telemetry Diagnostics\n"
+        "ARUNA Phase 1 — Synthetic Telemetry Diagnostics\n"
         "(all data is simulated — no real hardware)",
         fontsize=13,
         fontweight="bold",
@@ -403,7 +403,7 @@ def plot_datasets(cfg: dict | None = None) -> Path:
 # ---------------------------------------------------------------------------
 
 def main() -> None:
-    """CLI entry-point: ``python -m aegis_uav.sim.telemetry_generator [--plot]``."""
+    """CLI entry-point: ``python -m aruna.sim.telemetry_generator [--plot]``."""
     import sys
 
     cfg = load_config()

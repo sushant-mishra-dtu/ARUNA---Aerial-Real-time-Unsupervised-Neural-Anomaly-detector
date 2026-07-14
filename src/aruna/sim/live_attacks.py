@@ -1,6 +1,6 @@
 """Streaming (per-sample) attack applier for the live pipeline.
 
-The batch injectors in :mod:`aegis_uav.sim.attacks` corrupt a whole DataFrame
+The batch injectors in :mod:`aruna.sim.attacks` corrupt a whole DataFrame
 at once — perfect for building the labelled eval set.  Live detection needs
 the same attacks applied *one sample at a time* so they can be toggled mid-
 stream, which requires per-attack state (an accumulating GPS walk-off, a replay
@@ -19,7 +19,7 @@ from collections import deque
 
 import numpy as np
 
-from aegis_uav.data.features import _M_PER_DEG_LAT, _M_PER_DEG_LON
+from aruna.data.features import _M_PER_DEG_LAT, _M_PER_DEG_LON
 
 # Fields the replay attack freezes (position / velocity / attitude / GPS state).
 _REPLAY_FIELDS = (
@@ -32,7 +32,7 @@ class StreamAttacker:
     """Applies a toggle-able attack to a telemetry sample stream.
 
     Call :meth:`set_attack` to change the active attack (canonical id from
-    :mod:`aegis_uav.sim.control`, or None) and :meth:`apply` on each sample.
+    :mod:`aruna.sim.control`, or None) and :meth:`apply` on each sample.
     """
 
     def __init__(

@@ -13,7 +13,7 @@ Reported metrics (all measured, never invented):
 
 Outputs ``artifacts/metrics.json`` and ``artifacts/eval_plot.png``.
 
-Run: ``python -m aegis_uav.evaluate``
+Run: ``python -m aruna.evaluate``
 """
 
 from __future__ import annotations
@@ -25,12 +25,12 @@ import torch
 from loguru import logger
 from sklearn.metrics import confusion_matrix, precision_recall_fscore_support, roc_auc_score
 
-from aegis_uav.attribution import attribute_channels
-from aegis_uav.data.features import REPO_ROOT, load_config, prepare_windows
-from aegis_uav.data.scaler import load_scaler, transform_windows
-from aegis_uav.models.baseline import IsolationForestBaseline
-from aegis_uav.models.lstm_ae import load_model
-from aegis_uav.severity import classify_batch
+from aruna.attribution import attribute_channels
+from aruna.data.features import REPO_ROOT, load_config, prepare_windows
+from aruna.data.scaler import load_scaler, transform_windows
+from aruna.models.baseline import IsolationForestBaseline
+from aruna.models.lstm_ae import load_model
+from aruna.severity import classify_batch
 
 # inject_all_attacks schedule (fractions of dataset length) → attack names
 ATTACK_SCHEDULE = [
@@ -215,7 +215,7 @@ def main() -> None:
     ax.set_xlabel("Mission time (s)")
     ax.set_ylabel("Window MSE (log)")
     ax.set_title(
-        "AEGIS-UAV — reconstruction error vs. time (attack windows shaded; simulated data)"
+        "ARUNA — reconstruction error vs. time (attack windows shaded; simulated data)"
     )
     ax.legend(fontsize=8)
     plot_path = REPO_ROOT / "artifacts" / "eval_plot.png"
@@ -225,7 +225,7 @@ def main() -> None:
     logger.info(f"plot saved → {plot_path}")
 
     # --- Console summary ----------------------------------------------------------
-    print("\n=== AEGIS-UAV evaluation (measured on synthetic attack-eval data) ===")
+    print("\n=== ARUNA evaluation (measured on synthetic attack-eval data) ===")
     print(f"LSTM-AE : {ae_metrics}")
     print(f"Baseline: {base_metrics}")
     for name, m in per_attack.items():

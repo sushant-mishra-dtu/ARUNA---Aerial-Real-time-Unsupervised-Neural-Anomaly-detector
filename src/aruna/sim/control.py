@@ -10,10 +10,10 @@ Attack names are normalized so ``gps``, ``spoof``, ``gps_spoof`` all map to
 the same canonical value.
 
 CLI:
-    python -m aegis_uav.sim.control gps_spoof
-    python -m aegis_uav.sim.control flood
-    python -m aegis_uav.sim.control replay
-    python -m aegis_uav.sim.control clear
+    python -m aruna.sim.control gps_spoof
+    python -m aruna.sim.control flood
+    python -m aruna.sim.control replay
+    python -m aruna.sim.control clear
 """
 
 from __future__ import annotations
@@ -101,7 +101,7 @@ def read_control(path: Path) -> str | None:
 def _main() -> None:
     import sys
 
-    from aegis_uav.data.features import REPO_ROOT, load_config
+    from aruna.data.features import REPO_ROOT, load_config
 
     cfg = load_config()
     path = REPO_ROOT / cfg["paths"]["publisher_control"]

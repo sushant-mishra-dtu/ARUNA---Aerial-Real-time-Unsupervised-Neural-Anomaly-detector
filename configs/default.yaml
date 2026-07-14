@@ -1,4 +1,4 @@
-# AEGIS-UAV default configuration
+# ARUNA default configuration
 
 telemetry:
   rate_hz: 10               # samples per second

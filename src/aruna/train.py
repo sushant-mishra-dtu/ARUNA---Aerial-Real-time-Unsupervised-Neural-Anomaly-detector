@@ -7,7 +7,7 @@ normal reconstruction errors → save all artifacts.
 No attack data and no labels are ever seen during training — that is the
 whole point: the detector flags *anything* it has never seen.
 
-Run: ``python -m aegis_uav.train``
+Run: ``python -m aruna.train``
 """
 
 from __future__ import annotations
@@ -22,10 +22,10 @@ from loguru import logger
 from torch import nn
 from torch.utils.data import DataLoader
 
-from aegis_uav.data.dataset import TelemetryWindows
-from aegis_uav.data.features import REPO_ROOT, load_config, prepare_windows
-from aegis_uav.data.scaler import fit_scaler, save_scaler, transform_windows
-from aegis_uav.models.lstm_ae import LSTMAutoencoder, save_model
+from aruna.data.dataset import TelemetryWindows
+from aruna.data.features import REPO_ROOT, load_config, prepare_windows
+from aruna.data.scaler import fit_scaler, save_scaler, transform_windows
+from aruna.models.lstm_ae import LSTMAutoencoder, save_model
 
 
 def train_autoencoder(

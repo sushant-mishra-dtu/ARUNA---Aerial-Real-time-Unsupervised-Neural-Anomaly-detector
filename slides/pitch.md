@@ -3,7 +3,7 @@ marp: true
 theme: default
 class: invert
 paginate: true
-title: AEGIS-UAV
+title: ARUNA
 ---
 
 <!--
@@ -12,9 +12,11 @@ Render with Marp: `npx @marp-team/marp-cli slides/pitch.md -o pitch.html`
 artifacts/metrics.json and artifacts/edge_footprint.json.
 -->
 
-# 🛰 AEGIS-UAV
+# 🛰 ARUNA
 
-### AI intrusion detection for UAV telemetry
+### Aerial Real-time Unsupervised Neural Anomaly-detector
+
+*Aruṇa — the dawn; light that reveals the hidden.*
 
 An on-board anomaly detector that watches a UAV's MAVLink link in real time and flags
 GPS spoofing, packet injection, and replay — **trained only on normal flight**, so it
@@ -89,6 +91,23 @@ walk-off. The autoencoder catches nearly everything.
 
 ---
 
+## We beat the obvious approaches
+
+"*Couldn't you just bounds-check the GPS channel?*" — we tested exactly that.
+Three detectors, identical calibration, two attacks:
+
+| Detector | Stealth walk-off | Blatant flood |
+|---|---|---|
+| Naive per-channel bounds check | **0%** (blind) | 100% |
+| IsolationForest | 20% | 62% |
+| **LSTM-AE (ours)** | **45%** | 100% |
+
+A position walk-off keeps every *raw* reading plausible — the naive check sees
+nothing. Only the derived **consistency** features expose it, and our model is the
+only one that reliably alarms (~1.8 s). *(See `artifacts/bakeoff_plot.png`.)*
+
+---
+
 ## Differentiator: it names the channel
 
 Reconstruction error is **per-feature**, so an alarm isn't binary — it points to the
@@ -153,4 +172,4 @@ detects *inconsistency* not cryptographic signal authenticity.
 > The drone is simulated; the detector, the attacks, and the pipeline are real and portable to
 > hardware. A live GPS spoof gets caught in under two-tenths of a second."
 
-🛰 **AEGIS-UAV**
+🛰 **ARUNA**
