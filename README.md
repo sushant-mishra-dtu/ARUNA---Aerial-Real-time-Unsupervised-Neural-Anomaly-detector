@@ -69,4 +69,3 @@ scripts\run_demo.ps1          # or: python -m aruna.demo
 
 See [docs/demo_script.md](docs/demo_script.md) for the presenter flow, [docs/threat_model.md](docs/threat_model.md)
 for the threat model, and [slides/pitch.md](slides/pitch.md) for the deck.
-See [phases.md](../phases.md) and [BUILD_PLAN.md](../BUILD_PLAN.md) for the build plan.
